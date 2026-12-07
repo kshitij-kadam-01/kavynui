@@ -1,6 +1,6 @@
 # kavynUI - full component index
 
-> 111 components in 12 families. Copy any file into a React + Tailwind project and ship it. Source and docs: https://kavynui.com
+> 115 components in 12 families. Copy any file into a React + Tailwind project and ship it. Source and docs: https://kavynui.com
 
 ## Sections
 
@@ -24,6 +24,7 @@
 - [Ember Button](https://kavynui.com/components/ember-button): Edge heat-shimmer builds as the cursor gets closer. Use case: Checkout "Pay now". Install: `npx shadcn@latest add https://kavynui.com/r/ember-button.json`
 - [Orbit Button](https://kavynui.com/components/orbit-button): A spark orbits the border while work runs. Use case: AI "Generate". Install: `npx shadcn@latest add https://kavynui.com/r/orbit-button.json`
 - [Hold to Confirm](https://kavynui.com/components/hold-to-confirm): Ring fills while held, then snaps to a check. Use case: Delete account. Install: `npx shadcn@latest add https://kavynui.com/r/hold-to-confirm.json`
+- [Copy Button](https://kavynui.com/components/copy-button): Copy a snippet and confirm it in place, with a clear message if the browser blocks it. Use case: Copy a code snippet or invite link. Install: `npx shadcn@latest add https://kavynui.com/r/copy-button.json`
 
 ## Forms & inputs
 
@@ -31,6 +32,9 @@
 - [Avatar Upload](https://kavynui.com/components/avatar-upload): Pick or drop a photo, see it cropped round, watch the ring fill, then replace or remove it. Use case: Profile photo in settings. Install: `npx shadcn@latest add https://kavynui.com/r/avatar-upload.json`
 - [Dropzone](https://kavynui.com/components/dropzone): File upload dropzone with per-file progress, retry and aggregate status. Use case: File upload flows. Install: `npx shadcn@latest add https://kavynui.com/r/dropzone.json`
 - [Quick Menu](https://kavynui.com/components/quick-menu): Inline pill that pops a quick option menu above it. Use case: Visibility and quick settings. Install: `npx shadcn@latest add https://kavynui.com/r/quick-menu.json`
+- [Otp Input](https://kavynui.com/components/otp-input): Verification code boxes backed by one real input, with paste, autofill and a shake on error. Use case: Verification code entry on sign-in. Install: `npx shadcn@latest add https://kavynui.com/r/otp-input.json`
+- [Password Meter](https://kavynui.com/components/password-meter): Password field with a four-step strength bar, a plain-word verdict and a live checklist. Use case: Sign-up password field with live strength. Install: `npx shadcn@latest add https://kavynui.com/r/password-meter.json`
+- [Segmented Control](https://kavynui.com/components/segmented-control): Radio-style switch with a sliding pill and arrow-key navigation. Use case: Pricing period or view switch. Install: `npx shadcn@latest add https://kavynui.com/r/segmented-control.json`
 
 ## Navigation
 

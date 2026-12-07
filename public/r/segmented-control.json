@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "segmented-control",
+  "title": "Segmented Control",
+  "type": "registry:component",
+  "description": "Radio-style switch with a sliding pill and arrow-key navigation",
+  "dependencies": [
+    "motion@^12.43.0"
+  ],
+  "files": [
+    {
+      "path": "src/kavyn/segmented-control.tsx",
+      "type": "registry:component",
+      "target": "@components/kavyn/segmented-control.tsx",
+      "content": "'use client'\n\nimport { useId, useRef, useState } from 'react'\nimport { LayoutGroup, motion, useReducedMotion } from 'motion/react'\n\nexport interface SegmentedControlProps {\n  /** The choices, as plain strings or `{ value, label }` pairs. */\n  options?: Array<string | { value: string; label: string }>\n  /** Starting choice. Defaults to the first option. */\n  defaultValue?: string\n  /** Called with the new value whenever the choice changes. */\n  onChange?: (value: string) => void\n  label?: string\n  className?: string\n}\n\nconst DEFAULT = ['Monthly', 'Yearly', 'Lifetime']\n\n// A switch between a few options, such as a billing period or a list/grid view. The selected pill\n// slides under the labels. It is a proper radio group: arrow keys move between options and Tab\n// leaves the group. With reduced motion the pill jumps instead of sliding.\nexport default function SegmentedControl({ options = DEFAULT, defaultValue, onChange, label = 'Choose an option', className = '' }: SegmentedControlProps) {\n  const reduced = useReducedMotion()\n  const gid = useId()\n  const refs = useRef<Array<HTMLButtonElement | null>>([])\n  const list = (Array.isArray(options) ? options : DEFAULT)\n    .map((o) => (typeof o === 'string' ? { value: o, label: o } : o))\n    .filter((o) => o && typeof o.value === 'string' && o.value)\n  const [value, setValue] = useState(defaultValue)\n  const current = list.some((o) => o.value === value) ? (value as string) : list[0]?.value\n\n  const pick = (i: number) => {\n    const o = list[i]\n    if (!o) return\n    setValue(o.value)\n    onChange?.(o.value)\n    refs.current[i]?.focus()\n  }\n  const key = (e: React.KeyboardEvent, i: number) => {\n    const last = list.length - 1\n    const to = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? (i === last ? 0 : i + 1)\n      : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? (i === 0 ? last : i - 1)\n      : e.key === 'Home' ? 0 : e.key === 'End' ? last : -1\n    if (to >= 0) { e.preventDefault(); pick(to) }\n  }\n  if (!list.length) return null\n\n  return (\n    <div className={`grid h-full min-h-40 w-full place-items-center bg-bg px-4 ${className}`}>\n      <LayoutGroup id={gid}>\n        <div role=\"radiogroup\" aria-label={label} className=\"inline-flex max-w-full overflow-x-auto rounded-full border border-line bg-panel2 p-1\">\n          {list.map((o, i) => {\n            const on = o.value === current\n            return (\n              <button\n                key={o.value}\n                ref={(el) => { refs.current[i] = el }}\n                type=\"button\"\n                role=\"radio\"\n                aria-checked={on}\n                style={{ borderRadius: 9999 }}\n                tabIndex={on ? 0 : -1}\n                onClick={() => pick(i)}\n                onKeyDown={(e) => key(e, i)}\n                className={`relative whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors ${on ? 'text-bg' : 'text-mute hover:text-tx'}`}\n              >\n                {on && (\n                  <motion.span\n                    layoutId=\"pill\"\n                    transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 420, damping: 34 }}\n                    className=\"absolute inset-0 rounded-full bg-tx\"\n                  />\n                )}\n                <span className=\"relative\">{o.label}</span>\n              </button>\n            )\n          })}\n        </div>\n      </LayoutGroup>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-bg": "var(--bg)",
+      "color-panel": "var(--panel)",
+      "color-panel2": "var(--panel2)",
+      "color-line": "var(--line)",
+      "color-line2": "var(--line2)",
+      "color-tx": "var(--tx)",
+      "color-mute": "var(--mute)",
+      "color-faint": "var(--faint)",
+      "color-acc": "var(--acc)",
+      "color-acc-fg": "var(--acc-fg)"
+    },
+    "light": {
+      "bg": "#ffffff",
+      "panel": "#f5f5f7",
+      "panel2": "#e8e8ed",
+      "line": "#e5e5ea",
+      "line2": "#d2d2d7",
+      "tx": "#1d1d1f",
+      "mute": "#6e6e73",
+      "faint": "#a1a1a6",
+      "acc": "#1d1d1f",
+      "acc-fg": "#ffffff"
+    },
+    "dark": {
+      "bg": "#000000",
+      "panel": "#141416",
+      "panel2": "#1f1f22",
+      "line": "#262628",
+      "line2": "#3a3a3d",
+      "tx": "#f5f5f7",
+      "mute": "#a1a1a6",
+      "faint": "#6e6e73",
+      "acc": "#f5f5f7",
+      "acc-fg": "#000000"
+    }
+  },
+  "css": {
+    ".light": {
+      "--bg": "#ffffff",
+      "--panel": "#f5f5f7",
+      "--panel2": "#e8e8ed",
+      "--line": "#e5e5ea",
+      "--line2": "#d2d2d7",
+      "--tx": "#1d1d1f",
+      "--mute": "#6e6e73",
+      "--faint": "#a1a1a6",
+      "--acc": "#1d1d1f",
+      "--acc-fg": "#ffffff"
+    }
+  }
+}

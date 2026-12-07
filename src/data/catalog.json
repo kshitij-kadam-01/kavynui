@@ -10,13 +10,13 @@
       "id": "buttons",
       "name": "Buttons",
       "blurb": "Calls to action that answer the cursor",
-      "count": 6
+      "count": 7
     },
     {
       "id": "forms",
       "name": "Forms & inputs",
       "blurb": "Capture emails, photos and files",
-      "count": 4
+      "count": 7
     },
     {
       "id": "nav",
@@ -363,6 +363,24 @@
       ]
     },
     {
+      "slug": "copy-button",
+      "name": "Copy Button",
+      "export": "CopyButton",
+      "family": "buttons",
+      "description": "Copy a snippet and confirm it in place, with a clear message if the browser blocks it",
+      "useCase": "Copy a code snippet or invite link",
+      "tags": [
+        "new",
+        "original"
+      ],
+      "dependencies": [
+        "motion",
+        "react"
+      ],
+      "lang": "tsx",
+      "added": "2026-12-07"
+    },
+    {
       "slug": "waitlist-form",
       "name": "Waitlist Form",
       "export": "WaitlistForm",
@@ -425,6 +443,60 @@
         "motion",
         "react"
       ]
+    },
+    {
+      "slug": "otp-input",
+      "name": "Otp Input",
+      "export": "OtpInput",
+      "family": "forms",
+      "description": "Verification code boxes backed by one real input, with paste, autofill and a shake on error",
+      "useCase": "Verification code entry on sign-in",
+      "tags": [
+        "new",
+        "original"
+      ],
+      "dependencies": [
+        "motion",
+        "react"
+      ],
+      "lang": "tsx",
+      "added": "2026-12-07"
+    },
+    {
+      "slug": "password-meter",
+      "name": "Password Meter",
+      "export": "PasswordMeter",
+      "family": "forms",
+      "description": "Password field with a four-step strength bar, a plain-word verdict and a live checklist",
+      "useCase": "Sign-up password field with live strength",
+      "tags": [
+        "new",
+        "original"
+      ],
+      "dependencies": [
+        "motion",
+        "react"
+      ],
+      "lang": "tsx",
+      "added": "2026-12-07"
+    },
+    {
+      "slug": "segmented-control",
+      "name": "Segmented Control",
+      "export": "SegmentedControl",
+      "family": "forms",
+      "description": "Radio-style switch with a sliding pill and arrow-key navigation",
+      "useCase": "Pricing period or view switch",
+      "tags": [
+        "new",
+        "original"
+      ],
+      "dependencies": [
+        "motion",
+        "react"
+      ],
+      "lang": "tsx",
+      "added": "2026-12-07"
     },
     {
       "slug": "pocket-nav",

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "title": "Otp Input",
+  "type": "registry:component",
+  "description": "Verification code boxes backed by one real input, with paste, autofill and a shake on error",
+  "dependencies": [
+    "motion@^12.43.0"
+  ],
+  "files": [
+    {
+      "path": "src/kavyn/otp-input.tsx",
+      "type": "registry:component",
+      "target": "@components/kavyn/otp-input.tsx",
+      "content": "'use client'\n\nimport { useEffect, useId, useRef, useState } from 'react'\nimport { motion, useReducedMotion } from 'motion/react'\n\nexport interface OtpInputProps {\n  /** How many digits the code has. */\n  length?: number\n  /** Called once with the full code when the last digit is typed or pasted. */\n  onComplete?: (code: string) => void\n  /** Shakes the boxes and marks them invalid. Set it when your server rejects the code. */\n  error?: boolean\n  /** Label read out by screen readers. */\n  label?: string\n  className?: string\n}\n\n// A verification-code field. It is one real input (so paste, autofill from SMS and the mobile\n// number pad all work) with the digits drawn into separate boxes on top of it. Only digits are\n// accepted. With reduced motion the caret does not blink and a wrong code does not shake.\nexport default function OtpInput({ length = 6, onComplete, error = false, label = 'Verification code', className = '' }: OtpInputProps) {\n  const reduced = useReducedMotion()\n  const id = useId()\n  const input = useRef<HTMLInputElement>(null)\n  const [value, setValue] = useState('')\n  const [focus, setFocus] = useState(false)\n  const n = Math.max(3, Math.min(10, Math.round(length)))\n\n  useEffect(() => { setValue((v) => v.slice(0, n)) }, [n])\n\n  const change = (raw: string) => {\n    const v = raw.replace(/\\D/g, '').slice(0, n)\n    setValue(v)\n    if (v.length === n) onComplete?.(v)\n  }\n  const at = Math.min(value.length, n - 1)\n\n  return (\n    <div className={`grid h-full min-h-48 w-full place-items-center bg-bg px-4 ${className}`}>\n      <motion.div\n        key={error ? 'bad' : 'ok'}\n        animate={error && !reduced ? { x: [0, -9, 9, -6, 6, 0] } : { x: 0 }}\n        transition={{ duration: 0.4 }}\n        className=\"relative\"\n        onClick={() => input.current?.focus()}\n      >\n        <input\n          ref={input}\n          id={id}\n          value={value}\n          onChange={(e) => change(e.target.value)}\n          onFocus={() => setFocus(true)}\n          onBlur={() => setFocus(false)}\n          inputMode=\"numeric\"\n          autoComplete=\"one-time-code\"\n          pattern=\"[0-9]*\"\n          maxLength={n}\n          aria-label={label}\n          aria-invalid={error || undefined}\n          className=\"absolute inset-0 z-10 h-full w-full cursor-text bg-transparent text-transparent opacity-0 caret-transparent outline-none\"\n        />\n        <div aria-hidden className=\"flex gap-2 sm:gap-3\">\n          {Array.from({ length: n }, (_, i) => {\n            const on = focus && i === at\n            return (\n              <div\n                key={i}\n                className={`relative grid h-14 w-11 place-items-center rounded-xl border bg-panel2 text-xl font-semibold tabular-nums text-tx transition-colors sm:w-12 ${\n                  error ? 'border-tx' : on ? 'border-tx ring-2 ring-tx/30' : 'border-line'\n                }`}\n              >\n                {value[i] ?? ''}\n                {on && !value[i] && (\n                  <motion.span\n                    className=\"absolute h-6 w-px bg-tx\"\n                    animate={reduced ? { opacity: 1 } : { opacity: [1, 0, 1] }}\n                    transition={reduced ? undefined : { duration: 1.1, repeat: Infinity }}\n                  />\n                )}\n              </div>\n            )\n          })}\n        </div>\n      </motion.div>\n      <p className=\"sr-only\" role=\"status\" aria-live=\"polite\">{error ? 'That code is not right. Try again.' : value.length === n ? 'Code entered' : ''}</p>\n    </div>\n  )\n}\n"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "color-bg": "var(--bg)",
+      "color-panel": "var(--panel)",
+      "color-panel2": "var(--panel2)",
+      "color-line": "var(--line)",
+      "color-line2": "var(--line2)",
+      "color-tx": "var(--tx)",
+      "color-mute": "var(--mute)",
+      "color-faint": "var(--faint)",
+      "color-acc": "var(--acc)",
+      "color-acc-fg": "var(--acc-fg)"
+    },
+    "light": {
+      "bg": "#ffffff",
+      "panel": "#f5f5f7",
+      "panel2": "#e8e8ed",
+      "line": "#e5e5ea",
+      "line2": "#d2d2d7",
+      "tx": "#1d1d1f",
+      "mute": "#6e6e73",
+      "faint": "#a1a1a6",
+      "acc": "#1d1d1f",
+      "acc-fg": "#ffffff"
+    },
+    "dark": {
+      "bg": "#000000",
+      "panel": "#141416",
+      "panel2": "#1f1f22",
+      "line": "#262628",
+      "line2": "#3a3a3d",
+      "tx": "#f5f5f7",
+      "mute": "#a1a1a6",
+      "faint": "#6e6e73",
+      "acc": "#f5f5f7",
+      "acc-fg": "#000000"
+    }
+  },
+  "css": {
+    ".light": {
+      "--bg": "#ffffff",
+      "--panel": "#f5f5f7",
+      "--panel2": "#e8e8ed",
+      "--line": "#e5e5ea",
+      "--line2": "#d2d2d7",
+      "--tx": "#1d1d1f",
+      "--mute": "#6e6e73",
+      "--faint": "#a1a1a6",
+      "--acc": "#1d1d1f",
+      "--acc-fg": "#ffffff"
+    }
+  }
+}
